@@ -34,3 +34,25 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Database & Prisma (SQLite → Postgres)
+
+This project uses SQLite for local development. For production, we recommend Postgres.
+
+- See `prisma/MIGRATE_TO_POSTGRES.md` for step-by-step migration instructions.
+- Keep `DATABASE_URL` and `JWT_SECRET` in your host's secret manager (do not commit them).
+- Example local Postgres (Docker):
+
+```bash
+docker run --name travel-db -e POSTGRES_PASSWORD=secret -e POSTGRES_USER=dev -e POSTGRES_DB=travel -p 5432:5432 -d postgres:15
+```
+
+After provisioning Postgres and setting `DATABASE_URL`, run:
+
+```bash
+npx prisma generate
+npx prisma migrate dev --name init
+npm run prisma:seed
+```
+
+If you'd like, I can change `prisma/schema.prisma` to use `provider = "postgresql"` and add a sample `.env` for Postgres — tell me to proceed and I'll open a branch and apply that change.

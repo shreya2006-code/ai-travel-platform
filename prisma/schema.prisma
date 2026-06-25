@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String      @id @default(cuid())
+  name      String
+  email     String      @unique
+  phone     String
+  portal    String
+  org       String?
+  password  String
+  createdAt DateTime    @default(now())
+  bookings  Booking[]
+}
+
+model Hotel {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  location    String
+  description String?
+  category    String?
+  rating      Float
+  nightlyRate Int
+  currency    String   @default("INR")
+  available   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model Flight {
+  id           String   @id @default(cuid())
+  airline      String
+  flightNumber String
+  origin       String
+  destination  String
+  departureTime String
+  arrivalTime   String
+  duration     String
+  price        Int
+  currency     String   @default("INR")
+  available    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+}
+
+model Package {
+  id          String   @id @default(cuid())
+  name        String
+  durationDays Int
+  price        Int
+  currency     String   @default("INR")
+  perks        String
+  available    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+}
+
+model Activity {
+  id          String   @id @default(cuid())
+  name        String
+  location    String
+  price       Int
+  currency    String   @default("INR")
+  duration    String
+  available   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model Visa {
+  id        String   @id @default(cuid())
+  country   String
+  type      String
+  duration  String
+  fee       Int
+  currency  String   @default("INR")
+  available Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model Booking {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  itemType  String
+  itemId    String
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+}
